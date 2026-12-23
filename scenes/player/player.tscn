@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bwv3kg04715x1"]
+
+[ext_resource type="Script" uid="uid://dwqpnjeje6egb" path="res://scripts/player_controller.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://dpde4yagq8jxp" path="res://scripts/flashlight.gd" id="2_gmlin"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lvxji"]
+radius = 0.3
+height = 1.75
+
+[node name="Player" type="CharacterBody3D" unique_id=596568524]
+script = ExtResource("1_dovo2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=124939412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_lvxji")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1397699992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+current = true
+fov = 74.0
+near = 0.04
+far = 45.0
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera3D" unique_id=537734728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.13, -0.16)
+script = ExtResource("2_gmlin")

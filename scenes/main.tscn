@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cikouxwyfm2hd"]
+
+[ext_resource type="Script" uid="uid://c6mwq2qfvm5k3" path="res://scripts/game.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bwv3kg04715x1" path="res://scenes/player/player.tscn" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://deaoggivl1lji" path="res://scripts/game_ui.gd" id="3_tbgi4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/first_room_preview.tscn" id="4_sfpreview"]
+
+[node name="Game" type="Node3D" unique_id=215700707]
+script = ExtResource("1_sugp2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1776159117]
+
+[node name="World" type="Node3D" parent="." unique_id=1198690289]
+
+[node name="SafehousePreview" parent="World" unique_id=1917821633 instance=ExtResource("4_sfpreview")]
+
+[node name="Player" parent="." unique_id=596568524 instance=ExtResource("2_jyhfs")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1608326227]
+script = ExtResource("3_tbgi4")
